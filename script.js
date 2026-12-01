@@ -115,9 +115,9 @@ const GITHUB = "https://github.com/09lakshya";
 const PROJECTS = {
   ringside: {
     tag: "Featured · 3D Web · Live",
-    title: "Ring-side — Doughnut Shop",
+    title: "Ringside — Doughnut Shop",
     desc: [
-      "Ring-side is a concept website for a fictional small-batch brioche doughnut shop. A real-time 3D doughnut, scroll-driven storytelling and a build-your-own box bring a neighbourhood bakery to life. The brand and menu are sample content made for this portfolio.",
+      "Ringside is a concept website for a fictional small-batch brioche doughnut shop. A real-time 3D doughnut, scroll-driven storytelling and a build-your-own box bring a neighbourhood bakery to life. The brand and menu are sample content made for this portfolio.",
     ],
     features: [
       "Real-time 3D doughnut rendered with Three.js and WebGL",
