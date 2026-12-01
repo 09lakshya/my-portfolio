@@ -109,7 +109,7 @@ draw();
    To add screenshots: drop images into images/<project>/ and list them under "shots".
    Use mobile: true for phone-sized screenshots so they display at phone proportions.
    After replacing or editing a screenshot, bump SHOTS_VERSION so browsers load the new file. */
-const SHOTS_VERSION = 3;
+const SHOTS_VERSION = 4;
 const shotUrl = (src) => `${src}?v=${SHOTS_VERSION}`;
 const GITHUB = "https://github.com/09lakshya";
 const PROJECTS = {
@@ -130,7 +130,7 @@ const PROJECTS = {
     links: [{ label: "Visit live site", href: "https://ring-side.vercel.app/", primary: true }],
     shots: [
       { src: "images/ringside/ringside1.webp", caption: "Hero: \"Fried at 4. Gone by 11.\" with live shop status" },
-      { src: "images/ringside/ringside2.webp", caption: "Flavour menu with real-time 3D doughnut" },
+      { src: "images/ringside/ringside2.webp", caption: "Flavour menu: Midnight Cocoa in real-time 3D" },
       { src: "images/ringside/ringside3.webp", caption: "Scroll-driven exploded view: what's inside one ring" },
       { src: "images/ringside/ringside4.webp", caption: "Build a box of six" },
     ],
