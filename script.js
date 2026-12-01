@@ -191,6 +191,24 @@ const PROJECTS = {
       { src: "images/fitindia/fip2.png", caption: "Exersice and Diet Plan", mobile: true },
     ],
   },
+  offbeat: {
+    tag: "Web · Live",
+    title: "Offbeat — Weekend Trips",
+    desc: [
+      "A concept landing page for Offbeat, a fictional weekend-trip brand running Friday-night departures from Hyderabad to waterfalls, forts and campsites, back by Sunday. Designed and built as a portfolio piece; the brand, trips and prices are sample content.",
+    ],
+    features: [
+      "Hero section with this month's departures in a trip carousel",
+      "Three-step \"How it works\" walkthrough",
+      "Booking form with seat counter and live price total",
+      "FAQ section covering solo travel, inclusions, rain and cancellation policy",
+      "Deployed on Netlify",
+    ],
+    tech: ["HTML", "CSS", "JavaScript", "Netlify"],
+    links: [{ label: "Visit live site", href: "https://offbeat-lakshya.netlify.app/", primary: true }],
+    shots: [],
+    comingSoon: "Screenshots coming soon — visit the live site",
+  },
   portfolio: {
     tag: "Web · Live",
     title: "Personal Portfolio Website",
