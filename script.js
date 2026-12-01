@@ -109,7 +109,7 @@ draw();
    To add screenshots: drop images into images/<project>/ and list them under "shots".
    Use mobile: true for phone-sized screenshots so they display at phone proportions.
    After replacing or editing a screenshot, bump SHOTS_VERSION so browsers load the new file. */
-const SHOTS_VERSION = 2;
+const SHOTS_VERSION = 3;
 const shotUrl = (src) => `${src}?v=${SHOTS_VERSION}`;
 const GITHUB = "https://github.com/09lakshya";
 const PROJECTS = {
@@ -129,10 +129,10 @@ const PROJECTS = {
     tech: ["React", "Three.js", "WebGL", "GSAP", "Lenis", "Web Audio", "Vite", "Vercel"],
     links: [{ label: "Visit live site", href: "https://chronos-lakshya.vercel.app/", primary: true }],
     shots: [
-      { src: "images/chronos/chronos1.png", caption: "Hero: \"Beyond the Limits of Time\"" },
-      { src: "images/chronos/chronos2.png", caption: "Timeline: pick a point in time" },
-      { src: "images/chronos/chronos3.png", caption: "Arrival: Ancient Egypt" },
-      { src: "images/chronos/chronos4.png", caption: "Era facts and historical notes" },
+      { src: "images/chronos/chronos1.webp", caption: "Hero: \"Beyond the Limits of Time\"" },
+      { src: "images/chronos/chronos2.webp", caption: "Timeline: pick a point in time" },
+      { src: "images/chronos/chronos3.webp", caption: "Arrival: Ancient Egypt" },
+      { src: "images/chronos/chronos4.webp", caption: "Era facts and historical notes" },
     ],
   },
   invexo: {
@@ -152,10 +152,10 @@ const PROJECTS = {
     tech: ["Next.js", "React", "Tailwind CSS", "Chart.js", "Python", "FastAPI", "WebSockets", "XGBoost", "FinBERT", "Pandas"],
     links: [{ label: "Visit live site", href: "https://invexo.co.in/", primary: true }, { label: "GitHub", href: `${GITHUB}/Invexo` }],
     shots: [
-      { src: "images/invexo/invexo1.png", caption: "Sign-in page, desktop" },
-      { src: "images/invexo/invexo2.png", caption: "Dashboard", mobile: true },
-      { src: "images/invexo/invexo3.png", caption: "AI Assistant", mobile: true },
-      { src: "images/invexo/invexo4.png", caption: "Reliance Stock card", mobile: true },
+      { src: "images/invexo/invexo1.webp", caption: "Sign-in page, desktop" },
+      { src: "images/invexo/invexo2.webp", caption: "Dashboard", mobile: true },
+      { src: "images/invexo/invexo3.webp", caption: "AI Assistant", mobile: true },
+      { src: "images/invexo/invexo4.webp", caption: "Reliance Stock card", mobile: true },
     ],
   },
   stylesync: {
@@ -175,8 +175,8 @@ const PROJECTS = {
     tech: ["React 19", "Vite", "TypeScript", "Tailwind CSS", "TanStack Query", "FastAPI", "SQLAlchemy", "PyTorch", "CLIP", "OpenCV"],
     links: [{ label: "GitHub", href: `${GITHUB}/Style-Sync`, primary: true }],
     shots: [
-      { src: "images/stylesync/stylesync1.png", caption: "Sign-in page" },
-      { src: "images/stylesync/stylesync2.png", caption: "Account creation with style profile" },
+      { src: "images/stylesync/stylesync1.webp", caption: "Sign-in page" },
+      { src: "images/stylesync/stylesync2.webp", caption: "Account creation with style profile" },
     ],
   },
   sip: {
@@ -209,8 +209,8 @@ const PROJECTS = {
     tech: ["HTML", "CSS", "JavaScript"],
     links: [{ label: "GitHub", href: `${GITHUB}/FIT-INDIA-PROJECT`, primary: true }],
     shots: [
-      { src: "images/fitindia/fip1.png", caption: "Membership page, desktop" },
-      { src: "images/fitindia/fip2.png", caption: "Exersice and Diet Plan", mobile: true },
+      { src: "images/fitindia/fip1.webp", caption: "Membership page, desktop" },
+      { src: "images/fitindia/fip2.webp", caption: "Exersice and Diet Plan", mobile: true },
     ],
   },
   offbeat: {
@@ -229,9 +229,9 @@ const PROJECTS = {
     tech: ["HTML", "CSS", "JavaScript", "Netlify"],
     links: [{ label: "Visit live site", href: "https://offbeat-lakshya.netlify.app/", primary: true }],
     shots: [
-      { src: "images/offbeat/offbeat1.png", caption: "Hero: \"Weekends are too short for boring\"" },
-      { src: "images/offbeat/offbeat2.png", caption: "This month's departures carousel" },
-      { src: "images/offbeat/offbeat3.png", caption: "Booking form with live price total" },
+      { src: "images/offbeat/offbeat1.webp", caption: "Hero: \"Weekends are too short for boring\"" },
+      { src: "images/offbeat/offbeat2.webp", caption: "This month's departures carousel" },
+      { src: "images/offbeat/offbeat3.webp", caption: "Booking form with live price total" },
     ],
   },
   portfolio: {
@@ -265,13 +265,30 @@ const viewer = $("pm-viewer");
 const viewerImg = $("pm-viewer-img");
 let shots = [], idx = 0, lastFocus = null;
 
+const shotCache = new Map();
+let shotToken = 0;
+function loadShot(url) {
+  if (!shotCache.has(url)) {
+    const im = new Image();
+    im.decoding = "async";
+    im.src = url;
+    shotCache.set(url, im.decode().catch(() => {}));
+  }
+  return shotCache.get(url);
+}
 function showShot(i) {
   if (!shots.length) return;
   idx = (i + shots.length) % shots.length;
   const s = shots[idx];
-  img.src = shotUrl(s.src);
-  img.alt = s.caption;
-  stage.classList.toggle("mobile-shot", !!s.mobile);
+  const url = shotUrl(s.src);
+  const token = ++shotToken;
+  // Decode off-screen first, then swap in one frame: no blank or half-drawn image.
+  loadShot(url).then(() => {
+    if (token !== shotToken) return; // a newer switch happened meanwhile
+    img.src = url;
+    img.alt = s.caption;
+    stage.classList.toggle("mobile-shot", !!s.mobile);
+  });
   $("pm-caption").textContent = `${s.caption}  ·  ${idx + 1} / ${shots.length}`;
   viewerImg.src = shotUrl(s.src);
   viewerImg.alt = s.caption;
@@ -293,6 +310,7 @@ function openProject(key) {
     .join("");
 
   shots = p.shots;
+  shots.forEach((sh) => loadShot(shotUrl(sh.src))); // warm every screenshot of this project
   const has = shots.length > 0;
   img.hidden = !has;
   empty.hidden = has;
@@ -501,3 +519,9 @@ document.querySelectorAll(".card[data-project]").forEach((card) => {
     }
   }, { passive: false });
 })();
+
+// Once the page is idle, warm every project's screenshots (~0.9 MB total WebP) so the gallery opens instantly.
+window.addEventListener("load", () => {
+  const warm = () => Object.values(PROJECTS).forEach((p) => p.shots.forEach((s) => loadShot(shotUrl(s.src))));
+  "requestIdleCallback" in window ? requestIdleCallback(warm, { timeout: 3000 }) : setTimeout(warm, 1500);
+});
