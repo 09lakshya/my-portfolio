@@ -113,6 +113,24 @@ const SHOTS_VERSION = 3;
 const shotUrl = (src) => `${src}?v=${SHOTS_VERSION}`;
 const GITHUB = "https://github.com/09lakshya";
 const PROJECTS = {
+  ringside: {
+    tag: "Featured · 3D Web · Live",
+    title: "Round Here — Doughnut Shop",
+    desc: [
+      "A concept website for Round Here, a fictional small-batch brioche doughnut shop. A real-time 3D doughnut, scroll-driven storytelling and a build-your-own box bring a neighbourhood bakery to life. The brand and menu are sample content made for this portfolio.",
+    ],
+    features: [
+      "Real-time 3D doughnut rendered with Three.js and WebGL",
+      "Scroll-driven animations with GSAP ScrollTrigger and Lenis smooth scrolling",
+      "Build-your-own box: tap flavours to fill a box, tap one in the box to swap it",
+      "Live shop status that changes through the day, from proofing to frying to sold out",
+      "Flavour menu with allergen info and a step-by-step look at how the dough is made",
+    ],
+    tech: ["JavaScript", "Three.js", "WebGL", "GSAP", "ScrollTrigger", "Lenis", "Vite", "Vercel"],
+    links: [{ label: "Visit live site", href: "https://ring-side.vercel.app/", primary: true }],
+    shots: [],
+    comingSoon: "Screenshots coming soon — visit the live site",
+  },
   chronos: {
     tag: "Featured · Interactive Web · Live",
     title: "Chronos — Temporal Interface",
@@ -220,7 +238,7 @@ const PROJECTS = {
       "A concept landing page for Offbeat, a fictional weekend-trip brand running Friday-night departures from Hyderabad to waterfalls, forts and campsites, back by Sunday. Designed and built as a portfolio piece; the brand, trips and prices are sample content.",
     ],
     features: [
-      "Hero section with this month's departures in a trip carousel",
+      "Hero section with upcoming departures in a trip carousel",
       "Three-step \"How it works\" walkthrough",
       "Booking form with seat counter and live price total",
       "FAQ section covering solo travel, inclusions, rain and cancellation policy",
@@ -230,7 +248,7 @@ const PROJECTS = {
     links: [{ label: "Visit live site", href: "https://offbeat-lakshya.netlify.app/", primary: true }],
     shots: [
       { src: "images/offbeat/offbeat1.webp", caption: "Hero: \"Weekends are too short for boring\"" },
-      { src: "images/offbeat/offbeat2.webp", caption: "This month's departures carousel" },
+      { src: "images/offbeat/offbeat2.webp", caption: "Departures carousel" },
       { src: "images/offbeat/offbeat3.webp", caption: "Booking form with live price total" },
     ],
   },
