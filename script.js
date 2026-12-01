@@ -128,8 +128,12 @@ const PROJECTS = {
     ],
     tech: ["JavaScript", "Three.js", "WebGL", "GSAP", "ScrollTrigger", "Lenis", "Vite", "Vercel"],
     links: [{ label: "Visit live site", href: "https://ring-side.vercel.app/", primary: true }],
-    shots: [],
-    comingSoon: "Screenshots coming soon — visit the live site",
+    shots: [
+      { src: "images/ringside/ringside1.webp", caption: "Hero: \"Fried at 4. Gone by 11.\" with live shop status" },
+      { src: "images/ringside/ringside2.webp", caption: "Flavour menu with real-time 3D doughnut" },
+      { src: "images/ringside/ringside3.webp", caption: "Scroll-driven exploded view: what's inside one ring" },
+      { src: "images/ringside/ringside4.webp", caption: "Build a box of six" },
+    ],
   },
   chronos: {
     tag: "Featured · Interactive Web · Live",
