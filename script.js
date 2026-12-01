@@ -206,8 +206,11 @@ const PROJECTS = {
     ],
     tech: ["HTML", "CSS", "JavaScript", "Netlify"],
     links: [{ label: "Visit live site", href: "https://offbeat-lakshya.netlify.app/", primary: true }],
-    shots: [],
-    comingSoon: "Screenshots coming soon — visit the live site",
+    shots: [
+      { src: "images/offbeat/offbeat1.png", caption: "Hero: \"Weekends are too short for boring\"" },
+      { src: "images/offbeat/offbeat2.png", caption: "This month's departures carousel" },
+      { src: "images/offbeat/offbeat3.png", caption: "Booking form with live price total" },
+    ],
   },
   portfolio: {
     tag: "Web · Live",
