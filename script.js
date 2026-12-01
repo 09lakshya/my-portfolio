@@ -113,6 +113,28 @@ const SHOTS_VERSION = 2;
 const shotUrl = (src) => `${src}?v=${SHOTS_VERSION}`;
 const GITHUB = "https://github.com/09lakshya";
 const PROJECTS = {
+  chronos: {
+    tag: "Featured · Interactive Web · Live",
+    title: "Chronos — Temporal Interface",
+    desc: [
+      "An immersive, cinematic time-travel experience. Pick a destination on a timeline, initiate a jump through an animated black-hole portal, and the whole interface re-themes itself for the era you land in, from Ancient Egypt to the Renaissance, Apollo 11, the present and the future.",
+    ],
+    features: [
+      "Real-time WebGL black-hole portal with accretion disk and particle field (Three.js)",
+      "Interactive timeline: click an era or use keys 1–5 / ←→, Enter to jump",
+      "Per-era pages with procedural illustrations, key facts and historical notes",
+      "GSAP-driven transitions, Lenis smooth scrolling and Web Audio sound design",
+      "Deployed on Vercel",
+    ],
+    tech: ["React", "Three.js", "WebGL", "GSAP", "Lenis", "Web Audio", "Vite", "Vercel"],
+    links: [{ label: "Visit live site", href: "https://chronos-lakshya.vercel.app/", primary: true }],
+    shots: [
+      { src: "images/chronos/chronos1.png", caption: "Hero: \"Beyond the Limits of Time\"" },
+      { src: "images/chronos/chronos2.png", caption: "Timeline: pick a point in time" },
+      { src: "images/chronos/chronos3.png", caption: "Arrival: Ancient Egypt" },
+      { src: "images/chronos/chronos4.png", caption: "Era facts and historical notes" },
+    ],
+  },
   invexo: {
     tag: "FinTech ML · Live",
     title: "Invexo",
