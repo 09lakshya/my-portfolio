@@ -131,9 +131,9 @@ const PROJECTS = {
     shots: [
       { src: "images/ringside/ringside1.webp", video: "images/ringside/ringside-showcase.mp4", caption: "Walkthrough video" },
       { src: "images/ringside/ringside1.webp", caption: "Hero: \"Fried at 4. Gone by 11.\" with live shop status" },
-      { src: "images/ringside/ringside2.webp", caption: "Flavour menu: Midnight Cocoa in real-time 3D" },
-      { src: "images/ringside/ringside3.webp", caption: "Scroll-driven exploded view: what's inside one ring" },
-      { src: "images/ringside/ringside4.webp", caption: "Build a box of six" },
+      // { src: "images/ringside/ringside2.webp", caption: "Flavour menu: Midnight Cocoa in real-time 3D" },
+      // { src: "images/ringside/ringside3.webp", caption: "Scroll-driven exploded view: what's inside one ring" },
+      // { src: "images/ringside/ringside4.webp", caption: "Build a box of six" },
     ],
   },
   chronos: {
