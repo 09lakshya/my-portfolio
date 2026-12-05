@@ -129,6 +129,7 @@ const PROJECTS = {
     tech: ["JavaScript", "Three.js", "WebGL", "GSAP", "ScrollTrigger", "Lenis", "Vite", "Vercel"],
     links: [{ label: "Visit live site", href: "https://ring-side.vercel.app/", primary: true }],
     shots: [
+      { src: "images/ringside/ringside1.webp", video: "images/ringside/ringside-showcase.mp4", caption: "Walkthrough video" },
       { src: "images/ringside/ringside1.webp", caption: "Hero: \"Fried at 4. Gone by 11.\" with live shop status" },
       { src: "images/ringside/ringside2.webp", caption: "Flavour menu: Midnight Cocoa in real-time 3D" },
       { src: "images/ringside/ringside3.webp", caption: "Scroll-driven exploded view: what's inside one ring" },
@@ -285,6 +286,7 @@ const img = $("pm-img");
 const empty = modal.querySelector(".gallery-empty");
 const viewer = $("pm-viewer");
 const viewerImg = $("pm-viewer-img");
+const video = $("pm-video");
 let shots = [], idx = 0, lastFocus = null;
 
 const shotCache = new Map();
@@ -304,11 +306,22 @@ function showShot(i) {
   const s = shots[idx];
   const url = shotUrl(s.src);
   const token = ++shotToken;
+  // Video shot: play it in the stage instead of the image (src is its poster/thumbnail)
+  video.hidden = !s.video;
+  if (s.video) {
+    img.hidden = true;
+    stage.classList.remove("mobile-shot");
+    if (video.getAttribute("src") !== s.video) { video.poster = url; video.src = s.video; }
+    video.play().catch(() => {});
+  } else {
+    video.pause();
+  }
   // Decode off-screen first, then swap in one frame: no blank or half-drawn image.
   loadShot(url).then(() => {
-    if (token !== shotToken) return; // a newer switch happened meanwhile
+    if (token !== shotToken || s.video) return; // a newer switch happened meanwhile, or this is a video
     img.src = url;
     img.alt = s.caption;
+    img.hidden = false;
     stage.classList.toggle("mobile-shot", !!s.mobile);
   });
   $("pm-caption").textContent = `${s.caption}  ·  ${idx + 1} / ${shots.length}`;
@@ -335,13 +348,15 @@ function openProject(key) {
   shots.forEach((sh) => loadShot(shotUrl(sh.src))); // warm every screenshot of this project
   const has = shots.length > 0;
   img.hidden = !has;
+  video.pause();
+  video.hidden = true;
   empty.hidden = has;
   empty.textContent = p.comingSoon || "Screenshots coming soon";
   modal.querySelectorAll(".g-nav").forEach((b) => (b.hidden = shots.length < 2));
   closeViewer();
   $("pm-caption").textContent = "";
   $("pm-thumbs").innerHTML = shots
-    .map((s, j) => `<button aria-label="Screenshot ${j + 1}: ${s.caption}"><img src="${shotUrl(s.src)}" alt="" loading="lazy" /></button>`)
+    .map((s, j) => `<button${s.video ? ' class="is-video"' : ""} aria-label="${s.video ? "Video" : "Screenshot"} ${j + 1}: ${s.caption}"><img src="${shotUrl(s.src)}" alt="" loading="lazy" /></button>`)
     .join("");
   $("pm-thumbs").querySelectorAll("button").forEach((b, j) => b.addEventListener("click", () => showShot(j)));
   stage.classList.remove("mobile-shot");
@@ -353,6 +368,7 @@ function openProject(key) {
 }
 
 modal.addEventListener("close", () => {
+  video.pause();
   document.body.classList.remove("modal-open");
   if (lastFocus) lastFocus.focus();
 });
@@ -369,7 +385,7 @@ modal.addEventListener("keydown", (e) => {
 
 // Click the screenshot to view it full-screen on the same page
 function openViewer() {
-  if (!shots.length) return;
+  if (!shots.length || shots[idx].video) return;
   viewer.hidden = false;
   viewer.querySelector(".viewer-close").focus();
 }
