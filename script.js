@@ -253,9 +253,10 @@ const PROJECTS = {
     tech: ["HTML", "CSS", "JavaScript", "Netlify"],
     links: [{ label: "Visit live site", href: "https://offbeat-lakshya.netlify.app/", primary: true }],
     shots: [
+      { src: "images/offbeat/offbeat1.webp", video: "images/offbeat/offbeat-demo.mp4", caption: "Walkthrough video" },
       { src: "images/offbeat/offbeat1.webp", caption: "Hero: \"Weekends are too short for boring\"" },
-      { src: "images/offbeat/offbeat2.webp", caption: "Departures carousel" },
-      { src: "images/offbeat/offbeat3.webp", caption: "Booking form with live price total" },
+      // { src: "images/offbeat/offbeat2.webp", caption: "Departures carousel" },
+      // { src: "images/offbeat/offbeat3.webp", caption: "Booking form with live price total" },
     ],
   },
   portfolio: {
