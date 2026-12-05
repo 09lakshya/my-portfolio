@@ -152,10 +152,11 @@ const PROJECTS = {
     tech: ["React", "Three.js", "WebGL", "GSAP", "Lenis", "Web Audio", "Vite", "Vercel"],
     links: [{ label: "Visit live site", href: "https://chronos-lakshya.vercel.app/", primary: true }],
     shots: [
+      { src: "images/chronos/chronos1.webp", video: "images/chronos/chronos-demo.mp4", caption: "Walkthrough video" },
       { src: "images/chronos/chronos1.webp", caption: "Hero: \"Beyond the Limits of Time\"" },
-      { src: "images/chronos/chronos2.webp", caption: "Timeline: pick a point in time" },
-      { src: "images/chronos/chronos3.webp", caption: "Arrival: Ancient Egypt" },
-      { src: "images/chronos/chronos4.webp", caption: "Era facts and historical notes" },
+      // { src: "images/chronos/chronos2.webp", caption: "Timeline: pick a point in time" },
+      // { src: "images/chronos/chronos3.webp", caption: "Arrival: Ancient Egypt" },
+      // { src: "images/chronos/chronos4.webp", caption: "Era facts and historical notes" },
     ],
   },
   invexo: {
