@@ -152,8 +152,8 @@ const PROJECTS = {
     tech: ["React 19", "TypeScript", "Three.js", "React Three Fiber", "GSAP", "ScrollTrigger", "Lenis", "Tailwind CSS", "Vite", "Vercel"],
     links: [{ label: "Visit live site", href: "https://terra-and-bean.vercel.app/", primary: true }],
     shots: [
-      { src: "images/terraandbean/t%26b1.png", video: "images/terraandbean/t%26b%20walkthrough.mp4", caption: "Walkthrough video" },
-      { src: "images/terraandbean/t%26b1.png", caption: "Hero: \"Good coffee. Better company.\"" },
+      { src: "images/terraandbean/terraandbean1.webp", video: "images/terraandbean/t%26b%20walkthrough.mp4", caption: "Walkthrough video" },
+      { src: "images/terraandbean/terraandbean1.webp", caption: "Hero: \"Good coffee. Better company.\"" },
     ],
   },
   chronos: {
