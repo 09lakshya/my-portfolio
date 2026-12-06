@@ -136,6 +136,26 @@ const PROJECTS = {
       // { src: "images/ringside/ringside4.webp", caption: "Build a box of six" },
     ],
   },
+  terraandbean: {
+    tag: "Featured · 3D Web · Live",
+    title: "Terra & Bean — Specialty Café",
+    desc: [
+      "Terra & Bean is a concept website for a fictional specialty café serving Chikmagalur coffee, breakfast until noon and a courtyard under the neem tree. The menu, prices, address and hours are sample content made for this portfolio, and the reservation form is a demonstration that sends nothing.",
+    ],
+    features: [
+      "3D hero: a coffee cup on a travertine table lit by morning sun through leaves, with live steam",
+      "\"From bean to cup\": one scroll-driven camera move that roasts green beans to brown, and plays in reverse",
+      "Tabbed menu with dietary tags, a photo gallery with lightbox, and a validated reservation form",
+      "Opening status in the hero calculated from the visitor's local time",
+      "Poster fallback, lazy-loaded 3D and reduced-motion support; about 60 fps through the scroll scene",
+    ],
+    tech: ["React 19", "TypeScript", "Three.js", "React Three Fiber", "GSAP", "ScrollTrigger", "Lenis", "Tailwind CSS", "Vite", "Vercel"],
+    links: [{ label: "Visit live site", href: "https://terra-and-bean.vercel.app/", primary: true }],
+    shots: [
+      { src: "images/terraandbean/t%26b1.png", video: "images/terraandbean/t%26b%20walkthrough.mp4", caption: "Walkthrough video" },
+      { src: "images/terraandbean/t%26b1.png", caption: "Hero: \"Good coffee. Better company.\"" },
+    ],
+  },
   chronos: {
     tag: "Featured · Interactive Web · Live",
     title: "Chronos — Temporal Interface",
