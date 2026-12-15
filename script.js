@@ -152,6 +152,7 @@ const PROJECTS = {
     tech: ["HTML", "CSS", "JavaScript", "Vercel"],
     links: [{ label: "Visit live site", href: "https://saanjh-salon-concept.vercel.app/", primary: true }],
     shots: [
+      { src: "images/saanjh/saanjh1.webp", video: "images/saanjh/Saanjh-Walkthorugh.mp4", caption: "Walkthrough video" },
       { src: "images/saanjh/saanjh1.webp", caption: "Hero: \"Still you at the 11 pm reception.\"" },
     ],
   },
@@ -171,6 +172,7 @@ const PROJECTS = {
     tech: ["React", "Framer Motion", "Vite", "Vercel"],
     links: [{ label: "Visit live site", href: "https://nightshift-athletic-club.vercel.app/", primary: true }],
     shots: [
+      { src: "images/nightshift/nightshift1.webp", video: "images/nightshift/nightshift-walkthrough.mp4", caption: "Walkthrough video" },
       { src: "images/nightshift/nightshift1.webp", caption: "Hero: \"Your shift ends. Ours doesn't.\"" },
     ],
   },
@@ -356,7 +358,7 @@ function loadShot(url) {
     const im = new Image();
     im.decoding = "async";
     im.src = url;
-    shotCache.set(url, im.decode().catch(() => {}));
+    shotCache.set(url, im.decode().catch(() => { }));
   }
   return shotCache.get(url);
 }
@@ -372,7 +374,7 @@ function showShot(i) {
     img.hidden = true;
     stage.classList.remove("mobile-shot");
     if (video.getAttribute("src") !== s.video) { video.poster = url; video.src = s.video; }
-    video.play().catch(() => {});
+    video.play().catch(() => { });
   } else {
     video.pause();
   }
