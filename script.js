@@ -136,6 +136,44 @@ const PROJECTS = {
       // { src: "images/ringside/ringside4.webp", caption: "Build a box of six" },
     ],
   },
+  saanjh: {
+    tag: "Featured · Web · Live",
+    title: "Saanjh — Bridal Studio",
+    desc: [
+      "A concept website for Saanjh, a fictional bridal makeup studio and academy, made to show salons what their own site could do. The studio, prices, batches and photos are sample content.",
+    ],
+    features: [
+      "Hero with this week's open trial slots and the trial fee up front",
+      "\"Plan your wedding week\": tabs for haldi, mehendi, sangeet, muhurtham and reception, each with its look, time in the chair and starting price",
+      "Clear rate card for bridal, party and hair & draping",
+      "Trial-booking form that composes a WhatsApp message, with no backend needed",
+      "Academy courses with next batch dates, and an FAQ",
+    ],
+    tech: ["HTML", "CSS", "JavaScript", "Vercel"],
+    links: [{ label: "Visit live site", href: "https://saanjh-salon-concept.vercel.app/", primary: true }],
+    shots: [
+      { src: "images/saanjh/saanjh1.webp", caption: "Hero: \"Still you at the 11 pm reception.\"" },
+    ],
+  },
+  nightshift: {
+    tag: "Featured · Web · Live",
+    title: "Nightshift — 24/7 Gym",
+    desc: [
+      "A concept website for Nightshift Athletic Club, a fictional 24/7 strength and conditioning gym in Madhapur, Hyderabad, built for people who train after their shift ends. The club, coaches and prices are sample content.",
+    ],
+    features: [
+      "Live \"Open now\" status in Hyderabad time with a countdown to the next class",
+      "Night schedule with classes running until 2am",
+      "Membership plans with no lock-in, plus drop-in pricing",
+      "Coach profiles, programs and a location section with a map",
+      "Scroll-in animations with Framer Motion",
+    ],
+    tech: ["React", "Framer Motion", "Vite", "Vercel"],
+    links: [{ label: "Visit live site", href: "https://nightshift-athletic-club.vercel.app/", primary: true }],
+    shots: [
+      { src: "images/nightshift/nightshift1.webp", caption: "Hero: \"Your shift ends. Ours doesn't.\"" },
+    ],
+  },
   terraandbean: {
     tag: "Featured · 3D Web · Live",
     title: "Terra & Bean — Specialty Café",
