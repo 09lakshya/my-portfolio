@@ -113,7 +113,7 @@ const SHOTS_VERSION = 4;
 const shotUrl = (src) => `${src}?v=${SHOTS_VERSION}`;
 const GITHUB = "https://github.com/09lakshya";
 const PROJECTS = {
-  ringside: {
+  /*ringside: {
     tag: "Featured · 3D Web · Live",
     title: "Ringside — Doughnut Shop",
     desc: [
@@ -218,7 +218,7 @@ const PROJECTS = {
       // { src: "images/chronos/chronos3.webp", caption: "Arrival: Ancient Egypt" },
       // { src: "images/chronos/chronos4.webp", caption: "Era facts and historical notes" },
     ],
-  },
+  },*/
   invexo: {
     tag: "FinTech ML · Live",
     title: "Invexo",
@@ -297,7 +297,7 @@ const PROJECTS = {
       { src: "images/fitindia/fip2.webp", caption: "Exersice and Diet Plan", mobile: true },
     ],
   },
-  offbeat: {
+  /*offbeat: {
     tag: "Web · Live",
     title: "Offbeat — Weekend Trips",
     desc: [
@@ -318,7 +318,7 @@ const PROJECTS = {
       // { src: "images/offbeat/offbeat2.webp", caption: "Departures carousel" },
       // { src: "images/offbeat/offbeat3.webp", caption: "Booking form with live price total" },
     ],
-  },
+  },*/
   portfolio: {
     tag: "Web · Live",
     title: "Personal Portfolio Website",
